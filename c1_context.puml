@@ -1,0 +1,27 @@
+@startuml C1_Context
+left to right direction
+skinparam componentStyle rectangle
+
+actor "Cliente Miembro\nUsuario que paga una suscripción para obtener beneficios exclusivos y reservar servicios." as Cliente
+actor "Profesional Emprendedora\nProveedor de servicios de belleza (estilista, manicurista) que gestiona su negocio." as Profesional
+
+rectangle "Plataforma de Belleza y Membresía\nEL SISTEMA EN CONSTRUCCIÓN. Facilita la reserva, la gestión de la membresía y la conexión entre usuarios y profesionales." as Plataforma
+
+rectangle "Sistema de Pagos\nGateway de terceros (ej. Stripe) que procesa todas las transacciones monetarias." as Pagos
+rectangle "Servicio de Notificaciones\nPlataforma externa para enviar mensajes de texto (SMS) y notificaciones push." as Notifs
+
+Cliente --> Plataforma : Reserva servicios\ny gestiona su suscripción
+Profesional --> Plataforma : Gestiona su calendario,\ntarifas y servicios
+Plataforma --> Pagos : Procesa el cobro de la\nmembresía recurrente y el pago de los servicios
+Plataforma --> Notifs : Envía recordatorios de citas\ny confirmaciones a los usuarios
+
+legend right
+| Elemento | Tipo |
+| Cliente Miembro | Persona |
+| Profesional Emprendedora | Persona |
+| Plataforma de Belleza y Membresía | Sistema (Principal) |
+| Sistema de Pagos | Sistema Externo |
+| Servicio de Notificaciones | Sistema Externo |
+endlegend
+
+@enduml

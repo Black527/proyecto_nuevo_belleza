@@ -1,0 +1,6 @@
+@startuml
+class Persona {
+  - nombre : String = "Hola"
+  + obtenerNombre() : String
+}
+@enduml
