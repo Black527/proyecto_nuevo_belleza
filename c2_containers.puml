@@ -1,0 +1,32 @@
+@startuml C2_Containers
+title C2 - Diagrama de Contenedores: Plataforma de Belleza y Membresía
+left to right direction
+skinparam componentStyle rectangle
+
+node "Aplicación Móvil (Cliente)\nReact Native / Flutter" as Mobile
+node "Aplicación Web (Profesional)\nAngular / Vue.js (SPA)" as WebApp
+rectangle "API Central de Negocio\nNode.js / Python" as API
+database "Base de Datos (Transaccional)\nPostgreSQL / MongoDB" as DB
+rectangle "Almacén de Archivos (Imágenes)\nAWS S3 / GCS" as Storage
+rectangle "Sistema de Pagos (Externo)\n(e.g., Stripe)" as Payments
+rectangle "Servicio de Notificaciones (Externo)\n(SMS / Push)" as Notifs
+
+Mobile --> API : HTTPS/JSON
+WebApp --> API : HTTPS/JSON
+API --> DB : Lee/Escribe datos transaccionales
+API --> Storage : Almacena / recupera imágenes
+API --> Payments : Procesa pagos y suscripciones
+API --> Notifs : Envía recordatorios y confirmaciones
+
+legend right
+Contenedor: Tecnología / Función
+| Aplicación Móvil (Cliente) | React Native / Flutter - Interfaz usuario para reservas y membresía |
+| Aplicación Web (Profesional) | Angular/Vue - Interfaz administrativa para profesionales |
+| API Central de Negocio | Node.js/Python - Lógica de negocio |
+| Base de Datos | PostgreSQL/MongoDB - Persistencia transaccional |
+| Almacén de Archivos | S3/GCS - Imágenes y activos |
+| Sistema de Pagos | 3rd party - Cobros |
+| Servicio de Notificaciones | 3rd party - SMS/Push |
+endlegend
+
+@enduml
